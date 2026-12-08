@@ -74,12 +74,12 @@ jobs:
           ASTRA_KEY_ALIAS: upload
         run: |
           chmod +x gradlew
-          sed -i -E 's/versionCode[[:space:]]+[0-9]+/versionCode 32/; s/versionName[[:space:]]+"[^"]+"/versionName "5.0"/' app/build.gradle
-          grep -Eq 'versionCode[[:space:]]+32' app/build.gradle
-          grep -Eq 'versionName[[:space:]]+"5.0"' app/build.gradle
+          sed -i -E 's/versionCode[[:space:]]+[0-9]+/versionCode 33/; s/versionName[[:space:]]+"[^"]+"/versionName "5.1"/' app/build.gradle
+          grep -Eq 'versionCode[[:space:]]+33' app/build.gradle
+          grep -Eq 'versionName[[:space:]]+"5.1"' app/build.gradle
           ./gradlew clean bundleRelease assembleRelease --no-daemon
           unzip -p app/build/outputs/bundle/release/app-release.aab base/manifest/AndroidManifest.xml > "$RUNNER_TEMP/astra-manifest.bin"
-          grep -a -q '5.0' "$RUNNER_TEMP/astra-manifest.bin"
+          grep -a -q '5.1' "$RUNNER_TEMP/astra-manifest.bin"
 
       - uses: actions/upload-artifact@v4
         with:
